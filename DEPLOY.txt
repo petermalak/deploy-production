@@ -1,0 +1,34 @@
+AAC Egypt production package
+============================
+
+This package adds the AAC Egypt data to the existing production schema.
+It does not create a new database and does not replace existing tables.
+
+Contents
+--------
+site\                            Website files for the production server
+site\.env                        Editable production settings
+.env                             Same editable settings, kept at the package root
+.env.example                     Spare copy of the settings
+EDIT-ENV.txt                     Which .env values to change
+sql\02_add_missing_tables.sql    Adds tables that the existing schema does not already have
+sql\02_schema.sql                Same additive script as 02_add_missing_tables.sql
+sql\03_aac_egypt_mother_data.sql
+                                 Mother script: AAC Egypt rows added to the existing schema
+uploads\program-media\           Program media files
+
+Deploy steps
+------------
+1. Copy the site folder to the production server.
+2. Edit site\.env: set APP_URL and the existing SQL Server host, database, user, and password.
+3. In SQL Server Management Studio, connect to the existing production database.
+4. Run sql\02_add_missing_tables.sql first. It creates a table or view only when
+   that name is not already used. Existing tables, indexes, and constraints stay
+   as they are. Missing columns required by the new data are added only when absent.
+5. Run sql\03_aac_egypt_mother_data.sql. It inserts the AAC Egypt rows.
+   Rows that already exist with the same key or unique value are left unchanged.
+6. Copy uploads\program-media into site\storage\app\public\program-media
+   if that folder is not already filled.
+7. Point the site at site\public.
+
+Do not run sql\01_create_database.sql on the existing production database.

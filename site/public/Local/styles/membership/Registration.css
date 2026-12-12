@@ -1,0 +1,11 @@
+﻿.page {
+    display: none;
+}
+
+.active {
+    display: inherit;
+}
+
+/*.checkbox-inline {
+    float: right;
+}*/

@@ -1,0 +1,89 @@
+/*
+ * The public header was a tall translucent gray bar. Menu items wrapped into
+ * that bar, and the ones sitting on the gray area could not be used.
+ * Keep every item in a solid white bar, beside the logo, and clickable.
+ */
+#header .header-nav.navbar-fixed-top,
+#header .header-nav.navbar-white,
+#header .header-nav.navbar-transparent,
+#header .header-nav.navbar-transparent.animated-active {
+    background: #ffffff !important;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+#header .header-nav .header-nav-wrapper,
+#header .header-nav.navbar-transparent .header-nav-wrapper,
+#header .header-nav.navbar-transparent.animated-active .header-nav-wrapper {
+    background: #ffffff;
+    border-bottom: 0;
+}
+
+#header .header-nav .header-nav-wrapper .container {
+    height: auto !important;
+    width: 100%;
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+#header .menuzord,
+#header .header-nav.navbar-white .menuzord,
+#header .header-nav.navbar-transparent .menuzord {
+    background: #ffffff !important;
+}
+
+#header .header-nav.navbar-transparent.animated-active .menuzord-menu > li > a,
+#header .menuzord-menu > li > a {
+    color: #243027 !important;
+}
+
+@media (min-width: 901px) {
+    #header .menuzord {
+        display: flex;
+        align-items: center;
+        float: none;
+        width: 100%;
+        padding: 0;
+        gap: 8px;
+    }
+
+    #header .menuzord > a {
+        float: none;
+        flex: 0 0 auto;
+        margin-top: 0;
+        padding-top: 0;
+    }
+
+    #header .menuzord-menu,
+    html[dir="rtl"] #header .menuzord-menu,
+    html[dir="rtl"] #header .menuzord-menu.menuzord-right {
+        display: flex;
+        flex: 1 1 auto;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        float: none;
+        min-width: 0;
+    }
+
+    #header .menuzord-menu > li,
+    html[dir="rtl"] #header .menuzord-menu > li {
+        float: none;
+        padding: 14px 0;
+    }
+
+    #header .menuzord-menu > li > a {
+        padding: 8px 10px;
+        white-space: nowrap;
+    }
+
+    #header #En_li,
+    #header #Ar_li {
+        margin-left: 6px !important;
+        margin-right: 6px !important;
+    }
+
+    #header .menuzord-menu ul.dropdown {
+        z-index: 1200;
+    }
+}

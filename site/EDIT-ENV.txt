@@ -1,0 +1,30 @@
+Edit the file named .env before the site is opened on the production server.
+
+Required values
+---------------
+APP_URL                  Public address of the production site, for example https://www.example.com
+APP_KEY                  Already generated. Change it only if the production server needs a new key.
+DB_HOST                  SQL Server host name or IP
+DB_PORT                  Usually 1433
+DB_DATABASE              Name of the existing production database
+DB_USERNAME              SQL Server login
+DB_PASSWORD              SQL Server password
+DB_ENCRYPT               yes
+DB_TRUST_SERVER_CERTIFICATE  true when the SQL Server certificate is self-signed
+
+Mail, if the production server sends email
+-----------------------------------------
+MAIL_MAILER
+MAIL_HOST
+MAIL_PORT
+MAIL_USERNAME
+MAIL_PASSWORD
+MAIL_FROM_ADDRESS
+MAIL_ADMIN_ADDRESS
+
+After editing .env
+------------------
+1. Save the file as UTF-8.
+2. Keep the file editable. It is not read-only.
+
+The same values are also stored in .env.example so they can be copied again later.
